@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLaiT Admin | Panel de Dueños</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================================================================
+     LOGIN VIEW
+     ================================================================ -->
+<div id="view-login" class="login-view">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="44" height="44">
+        <rect width="120" height="120" rx="24" fill="#0a2240"/>
+        <text x="32" y="60" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="34" fill="#ffffff">L</text>
+        <text x="56" y="60" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="34" fill="#ffffff">T</text>
+        <line x1="25" y1="72" x2="95" y2="72" stroke="#ffffff" stroke-width="4"/>
+        <text x="60" y="98" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="20" fill="#ffffff" text-anchor="middle" letter-spacing="1">PLaiT</text>
+      </svg>
+      <span class="logo-text">PLaiT</span>
+    </div>
+
+    <div class="login-heading">
+      <h1>Panel de Dueños</h1>
+      <p>Gestioná tu peluquería desde un solo lugar</p>
+    </div>
+
+    <form id="form-login" novalidate>
+      <div class="form-group">
+        <label for="input-email">Email</label>
+        <input type="email" id="input-email" placeholder="admin@plait.app" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="input-password">Contraseña</label>
+        <div class="input-password-wrapper">
+          <input type="password" id="input-password" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="toggle-password" id="toggle-password" aria-label="Mostrar contraseña">
+            <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="login-error" id="login-error" hidden>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        Credenciales incorrectas. Intentá de nuevo.
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Ingresar al Panel</button>
+    </form>
+
+    <div class="login-demo-hint">
+      <span>Contraseña:</span>
+      <code>admin123</code>
+      <span>(cualquier email)</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     APP VIEW
+     ================================================================ -->
+<div id="view-app" class="app-view" hidden>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="32" height="32">
+          <rect width="120" height="120" rx="24" fill="#0a2240"/>
+          <text x="32" y="60" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="34" fill="#ffffff">L</text>
+          <text x="56" y="60" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="34" fill="#ffffff">T</text>
+          <line x1="25" y1="72" x2="95" y2="72" stroke="#ffffff" stroke-width="4"/>
+          <text x="60" y="98" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="20" fill="#ffffff" text-anchor="middle" letter-spacing="1">PLaiT</text>
+        </svg>
+        <div class="sidebar-logo-text">
+          <span class="sidebar-logo-name">PLaiT</span>
+          <span class="sidebar-logo-sub">Panel Admin</span>
+        </div>
+      </div>
+      <button class="sidebar-close-btn" id="sidebar-close" aria-label="Cerrar menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Principal</span>
+
+      <a href="#" class="nav-item" data-section="dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <span>Dashboard</span>
+      </a>
+
+      <span class="nav-section-label">Gestión</span>
+
+      <a href="#" class="nav-item" data-section="profesionales">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <span>Profesionales</span>
+      </a>
+
+      <a href="#" class="nav-item" data-section="servicios">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        <span>Servicios</span>
+      </a>
+
+      <a href="#" class="nav-item" data-section="disponibilidad">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>Disponibilidad</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar">AD</div>
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name" id="sidebar-user-name">Administrador</span>
+          <span class="sidebar-user-email" id="sidebar-user-email">admin@plait.app</span>
+        </div>
+      </div>
+      <button class="btn-logout" id="btn-logout" title="Cerrar sesión">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- SIDEBAR OVERLAY (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-toggle" id="topbar-toggle" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+      </div>
+      <div class="topbar-actions" id="topbar-actions"></div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main class="page-content">
+
+      <!-- ── DASHBOARD ── -->
+      <section class="content-section" id="sec-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Profesionales Activos</span>
+              <span class="stat-value" id="stat-professionals">0</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Servicios en Agenda</span>
+              <span class="stat-value" id="stat-services">0</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-red">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Períodos Bloqueados</span>
+              <span class="stat-value" id="stat-periods">0</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Días Bloqueados Totales</span>
+              <span class="stat-value" id="stat-blocked-days">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dash-panel">
+            <div class="dash-panel-header">
+              <h3>Equipo de Trabajo</h3>
+              <a href="#" class="dash-link" data-section="profesionales">Ver todos →</a>
+            </div>
+            <div id="dash-professionals-list" class="dash-list">
+              <p class="empty-state-small">No hay profesionales todavía.</p>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <div class="dash-panel-header">
+              <h3>Próximos Bloqueos</h3>
+              <a href="#" class="dash-link" data-section="disponibilidad">Ver todos →</a>
+            </div>
+            <div id="dash-blocks-list" class="dash-list">
+              <p class="empty-state-small">Sin períodos bloqueados próximos.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PROFESIONALES ── -->
+      <section class="content-section" id="sec-profesionales" hidden>
+        <div class="section-toolbar">
+          <div class="toolbar-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search-professionals" placeholder="Buscar profesional...">
+          </div>
+        </div>
+        <div id="professionals-grid" class="professionals-grid"></div>
+        <div class="empty-state" id="empty-professionals" hidden>
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <p>No hay profesionales agregados todavía.</p>
+          <button class="btn btn-primary" id="empty-add-professional">Agregar el primer profesional</button>
+        </div>
+      </section>
+
+      <!-- ── SERVICIOS ── -->
+      <section class="content-section" id="sec-servicios" hidden>
+        <div id="services-prof-tabs" class="prof-tabs"></div>
+        <div id="services-content" class="services-content"></div>
+      </section>
+
+      <!-- ── DISPONIBILIDAD ── -->
+      <section class="content-section" id="sec-disponibilidad" hidden>
+        <div class="availability-header">
+          <div class="form-group form-group-inline">
+            <label for="availability-prof-select">Profesional:</label>
+            <select id="availability-prof-select" class="form-select"></select>
+          </div>
+        </div>
+
+        <div id="weekly-hours-panel" class="weekly-hours-panel"></div>
+
+        <div class="avail-divider">
+          <span>Bloqueo de Períodos Específicos</span>
+        </div>
+
+        <div class="availability-layout">
+          <div class="calendar-wrapper">
+            <div class="calendar-nav">
+              <button class="cal-nav-btn" id="cal-prev">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <span class="cal-month-label" id="cal-month-label">Mayo 2026</span>
+              <button class="cal-nav-btn" id="cal-next">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+            <div class="calendar-legend">
+              <div class="legend-item"><span class="legend-dot legend-today"></span> Hoy</div>
+              <div class="legend-item"><span class="legend-dot legend-blocked"></span> Bloqueado</div>
+              <div class="legend-item"><span class="legend-dot legend-non-working"></span> No trabaja</div>
+            </div>
+          </div>
+
+          <div class="blocked-list-wrapper">
+            <div class="blocked-list-header">
+              <h3>Períodos Bloqueados</h3>
+            </div>
+            <div id="blocked-periods-list" class="blocked-periods-list"></div>
+            <div class="empty-state empty-state-sm" id="empty-blocked" hidden>
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <p>No hay períodos bloqueados para este profesional.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     MODALS
+     ================================================================ -->
+<div class="modal-backdrop" id="modal-backdrop" hidden></div>
+
+<!-- Professional Modal -->
+<div class="modal" id="modal-prof" role="dialog" aria-modal="true" hidden>
+  <div class="modal-header">
+    <h2 class="modal-title" id="modal-prof-title">Agregar Profesional</h2>
+    <button class="modal-close" data-modal="modal-prof">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <form id="form-prof" novalidate>
+    <input type="hidden" id="prof-edit-id">
+    <div class="form-group">
+      <label for="prof-name">Nombre completo <span class="required">*</span></label>
+      <input type="text" id="prof-name" placeholder="Ej: Carlos Martínez">
+    </div>
+    <div class="form-group">
+      <label for="prof-specialty">Especialidad</label>
+      <input type="text" id="prof-specialty" placeholder="Ej: Barbero, Estilista, Colorista...">
+    </div>
+    <div class="form-group">
+      <label for="prof-phone">Teléfono</label>
+      <input type="tel" id="prof-phone" placeholder="Ej: +54 9 11 1234 5678">
+    </div>
+    <div class="form-group form-group-toggle">
+      <span class="toggle-group-label">Estado</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="prof-active" checked>
+        <span class="toggle-slider"></span>
+      </label>
+      <span class="toggle-label" id="prof-active-label">Activo</span>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost" data-modal="modal-prof">Cancelar</button>
+      <button type="submit" class="btn btn-primary">Guardar</button>
+    </div>
+  </form>
+</div>
+
+<!-- Service Modal -->
+<div class="modal" id="modal-svc" role="dialog" aria-modal="true" hidden>
+  <div class="modal-header">
+    <h2 class="modal-title" id="modal-svc-title">Agregar Servicio</h2>
+    <button class="modal-close" data-modal="modal-svc">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <form id="form-svc" novalidate>
+    <input type="hidden" id="svc-edit-id">
+    <input type="hidden" id="svc-prof-id">
+    <div class="form-group">
+      <label for="svc-name">Nombre del servicio <span class="required">*</span></label>
+      <input type="text" id="svc-name" placeholder="Ej: Corte de Cabello Clásico">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="svc-duration">Duración (min) <span class="required">*</span></label>
+        <input type="number" id="svc-duration" placeholder="30" min="5" max="480">
+      </div>
+      <div class="form-group">
+        <label for="svc-price">Precio ($) <span class="required">*</span></label>
+        <input type="number" id="svc-price" placeholder="4500" min="0">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost" data-modal="modal-svc">Cancelar</button>
+      <button type="submit" class="btn btn-primary">Guardar</button>
+    </div>
+  </form>
+</div>
+
+<!-- Block Period Modal -->
+<div class="modal" id="modal-block" role="dialog" aria-modal="true" hidden>
+  <div class="modal-header">
+    <h2 class="modal-title">Bloquear Período</h2>
+    <button class="modal-close" data-modal="modal-block">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <form id="form-block" novalidate>
+    <div class="form-group">
+      <label for="block-prof">Profesional <span class="required">*</span></label>
+      <select id="block-prof" class="form-select">
+        <option value="all">Todos los profesionales</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="block-start">Fecha inicio <span class="required">*</span></label>
+        <input type="date" id="block-start">
+      </div>
+      <div class="form-group">
+        <label for="block-end">Fecha fin <span class="required">*</span></label>
+        <input type="date" id="block-end">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="block-reason">Motivo</label>
+      <input type="text" id="block-reason" placeholder="Ej: Vacaciones, viaje, descanso...">
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost" data-modal="modal-block">Cancelar</button>
+      <button type="submit" class="btn btn-primary">Bloquear Período</button>
+    </div>
+  </form>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div class="modal modal-sm" id="modal-confirm" role="dialog" aria-modal="true" hidden>
+  <div class="modal-header">
+    <h2 class="modal-title">Confirmar eliminación</h2>
+  </div>
+  <div class="modal-body">
+    <p id="confirm-message">¿Estás seguro de que querés eliminar este elemento?</p>
+    <p class="confirm-warning" id="confirm-warning" hidden></p>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost" id="confirm-cancel">Cancelar</button>
+    <button class="btn btn-danger" id="confirm-ok">Eliminar</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" hidden>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+  <span id="toast-message">Guardado correctamente</span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
